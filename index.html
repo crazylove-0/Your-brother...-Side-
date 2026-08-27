@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan Aaina ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-gold: #e29578;
+            --deep-rose: #d81159;
+            --gold: #f4a261;
+            --glass-bg: rgba(255, 255, 255, 0.32);
+            --glass-border: rgba(255, 255, 255, 0.55);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 40%, #e8dff5 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* 1. Sparkles Floating Background */
+        .sparkle-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 2. Liquid Silk Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #fff0f3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: all 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .loader-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.6rem;
+            color: var(--deep-rose);
+            margin-bottom: 20px;
+        }
+
+        .liquid-track {
+            width: 260px;
+            height: 14px;
+            background: rgba(216, 17, 89, 0.1);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 2px solid #ffb3c1;
+            box-shadow: 0 4px 15px rgba(216, 17, 89, 0.15);
+        }
+
+        .liquid-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #f72585, #7209b7, #f4a261);
+            border-radius: 30px;
+            transition: width 0.1s linear;
+        }
+
+        /* 3. iPhone Style Soft-Glass Container */
+        .glass-card {
+            width: 90%;
+            max-width: 410px;
+            height: 640px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px) saturate(190%);
+            -webkit-backdrop-filter: blur(30px) saturate(190%);
+            border-radius: 38px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 30px 60px rgba(216, 17, 89, 0.12), inset 0 0 20px rgba(255,255,255,0.5);
+            position: relative;
+            z-index: 10;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 28px 24px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Page Container & Animations */
+        .page {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .active-page {
+            display: flex;
+            animation: fadeInScale 0.6s ease forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.94) translateY(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Typography */
+        h1.aesthetic-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.7rem;
+            color: #590d22;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .cursive-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            color: var(--deep-rose);
+            text-shadow: 0 2px 10px rgba(216, 17, 89, 0.25);
+        }
+
+        /* Pure CSS Animated Aesthetic Badge */
+        .hero-badge-container {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,194,209,0.5));
+            border: 2px solid rgba(255,255,255,0.9);
+            box-shadow: 0 15px 35px rgba(216, 17, 89, 0.15), inset 0 0 15px rgba(255,255,255,0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: floatBadge 3.5s ease-in-out infinite;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        .badge-icon {
+            font-size: 4rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+            animation: pulseIcon 2s infinite alternate;
+        }
+
+        @keyframes pulseIcon {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .badge-subtext {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #800f2f;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Glowing Action Buttons */
+        .btn-glow {
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            color: #fff;
+            border: none;
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(201, 24, 74, 0.35);
+            transition: all 0.3s ease;
+            animation: pulseGlow 2s infinite;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 14px 30px rgba(201, 24, 74, 0.5);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 10px 25px rgba(201, 24, 74, 0.35); }
+            50% { box-shadow: 0 0 35px rgba(201, 24, 74, 0.65), 0 0 10px #fff; }
+        }
+
+        /* 4. Rakhi Tie Interactive Game */
+        .rakhi-game-area {
+            position: relative;
+            width: 250px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wrist-display {
+            width: 220px;
+            height: 60px;
+            background: #ffd6ba;
+            border-radius: 40px;
+            border: 2px dashed rgba(216, 17, 89, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: #800f2f;
+            font-weight: 600;
+        }
+
+        .rakhi-draggable {
+            font-size: 3.5rem;
+            cursor: pointer;
+            position: absolute;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: bounceRakhi 2s infinite;
+        }
+
+        @keyframes bounceRakhi {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.08); }
+        }
+
+        .rakhi-tied {
+            transform: translateY(0) scale(1.2) !important;
+            animation: none !important;
+        }
+
+        /* 5. Emotional Shayari Card */
+        .shayari-card {
+            background: rgba(255, 255, 255, 0.55);
+            padding: 22px 18px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #590d22;
+            font-style: italic;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+        }
+
+        /* 6. Gift Box Surprise */
+        .gift-box {
+            font-size: 4.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            animation: wiggle 1.2s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-8deg); }
+            75% { transform: rotate(8deg); }
+        }
+
+        /* Signature Footer */
+        .signature-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.9rem;
+            color: var(--deep-rose);
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sparkle-bg" id="sparkleZone"></div>
+
+    <div id="loader">
+        <div class="loader-title">For Dearest Aaina ✨</div>
+        <div class="liquid-track">
+            <div class="liquid-bar" id="fillBar"></div>
+        </div>
+        <p style="margin-top: 15px; font-size: 0.85rem; color: #800f2f; letter-spacing: 0.5px;">Tying bonds of endless love...</p>
+    </div>
+
+    <div class="glass-card" id="mainContainer">
+        
+        <div class="page active-page" id="page1">
+            <div>
+                <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: #800f2f; font-weight: 700;">Special Raksha Bandhan</p>
+                <div class="cursive-name">Aaina</div>
+            </div>
+            
+            <div class="hero-badge-container">
+                <div class="badge-icon">👑</div>
+                <div class="badge-subtext">No. 1 Sister</div>
+            </div>
+
+            <p style="color: #590d22; font-size: 0.95rem; font-weight: 600; line-height: 1.5;">
+                Duniya ki sabse pyaari aur best behan ke liye ek special celebration ✨
+            </p>
+            <button class="btn-glow" onclick="navigateTo(2)">Celebrate With Me 🌸</button>
+        </div>
+
+        <div class="page" id="page2">
+            <h1 class="aesthetic-title" style="font-size: 1.5rem;">Tie The Rakhi 🪢</h1>
+            <p style="font-size: 0.85rem; color: #590d22;">Tap the Rakhi to tie it on the wrist!</p>
+            
+            <div class="rakhi-game-area">
+                <div class="wrist-display" id="wrist">Wrist Waiting For Rakhi...</div>
+                <div class="rakhi-draggable" id="rakhiItem" onclick="tieRakhiAction()">💮</div>
+            </div>
+
+            <p id="gameAlert" style="font-weight: 700; color: var(--deep-rose); font-size: 0.95rem; min-height: 24px;"></p>
+            <button class="btn-glow" id="rakhiNextBtn" style="display: none;" onclick="navigateTo(3)">Read My Message 💌</button>
+        </div>
+
+        <div class="page" id="page3">
+            <h1 class="aesthetic-title" style="font-size: 1.4rem;">Pyaari Behan Aaina ❤️</h1>
+            
+            <div class="hero-badge-container" style="width: 120px; height: 120px;">
+                <div class="badge-icon" style="font-size: 2.8rem;">✨</div>
+            </div>
+
+            <div class="shayari-card">
+                "Kalaai par bandhi ye resham ki dori,<br>
+                Bhai-behan ke pyaar ki sabse pyari lori.<br>
+                Aaina, tu hamesha yuhi hasti rahe,<br>
+                Khushiyon se bhari rahe teri jindagi saari!" 🌸
+            </div>
+            <button class="btn-glow" onclick="navigateTo(4)">Claim Your Gift 🎁</button>
+        </div>
+
+        <div class="page" id="page4">
+            <h1 class="aesthetic-title" style="font-size: 1.5rem;">Aaina's Hamper 🍫</h1>
+            <p style="font-size: 0.85rem; color: #590d22;">Tap the gift box to unwrap your treat!</p>
+            
+            <div class="gift-box" id="boxIcon" onclick="unwrapGift()">🎁</div>
+            
+            <div id="giftRevealArea" style="display: none; font-size: 1.05rem; font-weight: 700; color: #800f2f; line-height: 1.6;">
+                🍫 100x Chocolates & Unlimited Lifelong Protection & Treats! 💖
+            </div>
+
+            <button class="btn-glow" id="giftNextBtn" style="display: none;" onclick="navigateTo(5)">Final Surprise ✨</button>
+        </div>
+
+        <div class="page" id="page5">
+            <h1 class="aesthetic-title" style="font-size: 1.6rem; color: var(--deep-rose);">Happy Raksha Bandhan!</h1>
+            
+            <div class="hero-badge-container" style="width: 140px; height: 140px;">
+                <div class="badge-icon" style="font-size: 3.2rem;">💖</div>
+                <div class="badge-subtext" style="font-size: 0.7rem;">Forever Bond</div>
+            </div>
+
+            <p style="color: #590d22; font-size: 0.95rem; font-weight: 600;">
+                Hamesha aise hi muskuraate rehna Aaina! <br>You are the best sister ever! 🌸
+            </p>
+            <div>
+                <p style="font-size: 0.85rem; color: #800f2f; font-weight: 600;">Lots of love from your brother,</p>
+                <div class="signature-text">— Lots of Shivraj ❤️</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Liquid Loading Screen Animation
+        let progress = 0;
+        const fillBar = document.getElementById('fillBar');
+        const loader = document.getElementById('loader');
+        const mainContainer = document.getElementById('mainContainer');
+
+        const loadInterval = setInterval(() => {
+            progress += 2;
+            fillBar.style.width = progress + '%';
+            if (progress >= 100) {
+                clearInterval(loadInterval);
+                loader.style.transform = 'translateY(-100%)';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    mainContainer.style.display = 'flex';
+                    createAmbientSparkles();
+                }, 700);
+            }
+        }, 35);
+
+        // 2. Multipage Navigation
+        function navigateTo(pageNumber) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById('page' + pageNumber).classList.add('active-page');
+            
+            if (pageNumber === 5) {
+                triggerCelebrationShower();
+            }
+        }
+
+        // 3. Rakhi Tie Action Game
+        let rakhiTied = false;
+        function tieRakhiAction() {
+            if (!rakhiTied) {
+                const rakhi = document.getElementById('rakhiItem');
+                const wrist = document.getElementById('wrist');
+                const alertMsg = document.getElementById('gameAlert');
+                const nextBtn = document.getElementById('rakhiNextBtn');
+
+                rakhi.classList.add('rakhi-tied');
+                wrist.innerText = "❤️ Rakhi Tied with Love! ❤️";
+                wrist.style.background = "#ffccd5";
+                alertMsg.innerText = "Rakhi Tied! Best Brother-Sister Bond ✨";
+                nextBtn.style.display = 'block';
+                rakhiTied = true;
+                burstConfettiEffect();
+            }
+        }
+
+        // 4. Gift Unwrapping
+        function unwrapGift() {
+            const box = document.getElementById('boxIcon');
+            box.style.animation = 'none';
+            box.innerText = "💐";
+            document.getElementById('giftRevealArea').style.display = 'block';
+            document.getElementById('giftNextBtn').style.display = 'block';
+            burstConfettiEffect();
+        }
+
+        // 5. Background Floating Ambient Sparkles
+        function createAmbientSparkles() {
+            const container = document.getElementById('sparkleZone');
+            const items = ['✨', '🌸', '💖', '⭐', '💮'];
+            setInterval(() => {
+                const spark = document.createElement('div');
+                spark.innerText = items[Math.floor(Math.random() * items.length)];
+                spark.style.position = 'absolute';
+                spark.style.left = Math.random() * 100 + 'vw';
+                spark.style.top = '100vh';
+                spark.style.fontSize = (Math.random() * 14 + 12) + 'px';
+                spark.style.opacity = Math.random() * 0.7 + 0.3;
+                spark.style.transition = 'all 7s linear';
+                container.appendChild(spark);
+
+                setTimeout(() => {
+                    spark.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`;
+                }, 50);
+
+                setTimeout(() => {
+                    spark.remove();
+                }, 7500);
+            }, 450);
+        }
+
+        // 6. Confetti Burst Effect
+        function burstConfettiEffect() {
+            const colors = ['#ff4d6d', '#ffb703', '#7209b7', '#00f5d4', '#f72585'];
+            for (let i = 0; i < 35; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = Math.random() * 10 + 6 + 'px';
+                confetti.style.height = Math.random() * 10 + 6 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = '50vw';
+                confetti.style.top = '50vh';
+                confetti.style.zIndex = '999';
+                confetti.style.transition = 'all 1s cubic-bezier(0.25, 1, 0.5, 1)';
+                document.body.appendChild(confetti);
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 160 + 80;
+                setTimeout(() => {
+                    confetti.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0)`;
+                }, 20);
+
+                setTimeout(() => confetti.remove(), 1100);
+            }
+        }
+
+        // 7. Grand Finale Shower
+        function triggerCelebrationShower() {
+            const elements = ['🌸', '✨', '💮', '💖', '🎉'];
+            setInterval(() => {
+                const drop = document.createElement('div');
+                drop.innerText = elements[Math.floor(Math.random() * elements.length)];
+                drop.style.position = 'fixed';
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.top = '-20px';
+                drop.style.fontSize = Math.random() * 18 + 14 + 'px';
+                drop.style.zIndex = '9999';
+                drop.style.transition = 'top 4.5s linear, transform 4.5s linear';
+                document.body.appendChild(drop);
+
+                setTimeout(() => {
+                    drop.style.top = '105vh';
+                    drop.style.transform = `rotate(${Math.random() * 360}deg)`;
+                }, 30);
+
+                setTimeout(() => drop.remove(), 4800);
+            }, 180);
+        }
+    </script>
+</body>
+</html>
+
